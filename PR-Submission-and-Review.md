@@ -37,6 +37,8 @@ Any child issues which relate to this feature branch should be formatted as usua
 ```
 
 When submitting a PR you will be provided with a basic template to complete (shown above).
+- Title your PR with the branch name followed by the name of the github issue separated with a hyphen
+`TUI-1234 - Add warning message to login page`
 - Provide a detailed summary of what was changed, and provide clear testing instructions so that a reviewer can easily test the changes.
 - Complete the link provided to the appropriate github issue.
 - If you are pushing any changes which will alter the UI, submit images which will show the changes highlighted or in a before-and-after screen shot.
