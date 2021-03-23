@@ -14,111 +14,24 @@ Upon successful login, the user's `access_token` object will be stored internall
 
 ### Web Component clients: propagating the token to an external state manager
 
-Web Components built on top of `tapis-ui` components will likely not have access to the internal `tapis-redux` middleware, and these components will not be able to share a single `tapis-redux` state. The `token` state object is instead propagated by 
+Web Components built on top of `tapis-ui` components will likely not have access to the internal `tapis-redux` middleware, and these components will not be able to share a single `tapis-redux` state. The `token` state object is instead propagated by callback. By setting the `onApi` property of the `Login` component, a consumer of the `Login` component can receive a callback whenever the `tapis-redux` middleware's `token` state changes either due to login, logout or errors.
 
+An example of this is available in [`App.js`](https://github.com/tapis-project/tapis-ui/blob/react-tapis-helloworld/client/src/components/App/App.js). *Note: This application is written in React and could use the `useAuthenticator` hook, but is a demonstration of how a consumer that does not have access to `tapis-redux` can receive state messages.* The [`authCallback`](https://github.com/tapis-project/tapis-ui/blob/9fa4c9f403fc50c2e9a6d520b19c41cd1fa8e744/client/src/components/App/App.js#L9) function receives the result of any changes to the `tapis-redux` middleware's `token` state. The value can be:
 
- via the TAPIS Authenticator service's [`create_token`](https://tapis-project.github.io/live-docs/#operation/create_token) functionality, with the  
+- An `access_token` object
+- A `null` value if the user logs out
+- An `Error` instance if an error occurred
 
-The `tapis-redux` middleware and UI components in `tapis-ui` are meant to service both native React clients and developers who require Web Components. 
+This callback is passed as the [`onApi` property of the `Login` component`](https://github.com/tapis-project/tapis-ui/blob/9fa4c9f403fc50c2e9a6d520b19c41cd1fa8e744/client/src/components/App/App.js#L43).
 
-This page contains discussion for managing authentications and tokens. The issues that we must solve include:
-- How to propagate JWTs and tenant URLs in a fashion that requires the least burden on clients built with `tapis-ui` and `tapis-redux`
-- How to provide a consistent approach between a React `tapis-redux` store style service versus a possible Angular client
-- How to provide minimal side effects that result in unpredictable state for downstream clients
+## Passing alternative token and tenant configurations to `tapis-ui` components
 
-## UI login notifications
+For Web Component based uses of `tapis-ui`, it is possible to pass configuration information to components. This includes:
 
-There are two ways that we can provide authentication state.
+- An `access_token` object, such as one received from the `tapis-redux` middleware
+- A custom tenant URL
+- An custom authenticator URL
 
-### `tapis-redux` Hooks
+`App.js` demonstrates how to create a [`config`](https://github.com/tapis-project/tapis-ui/blob/73b912f2812c9fa3ffb1ed66bae98c4d8eb3c7a8/client/src/components/App/App.js#L32). This object can be passed to `tapis-ui` components as the `config` property. An example can be seen in the use of the [`Systems` component in `App.js`](https://github.com/tapis-project/tapis-ui/blob/73b912f2812c9fa3ffb1ed66bae98c4d8eb3c7a8/client/src/components/App/App.js#L42).
 
-`tapis-redux` stores authentication token in its internal state, and provides an authentication hook that allows clients components to re-render if the authentication state changes. React only developers would likely The `useLogin` (to be renamed) hook can provide the current authentication state for the redux store. No notification is required because any components rendering using the `tapis-redux` store will share this information and UI re-renders automatically.
-
-```
-const { user } = useLogin();
-
-if (user) {
-  return <Systems />
-} else {
-  return <Login />
-}
-```
-
-### `<Login />` component provides callback
-
-A webcomponent approach (such as in a JupyterLab extension) where objects that are outside of a shared `tapis-redux` component store might require a callback to notify of events. Usage might be:
-
-```
-const authCallback = (user) => {
-  if (!user) {
-    console.log("Logged out.");
-  } else {
-    console.log(`Logged in as ${user.username} with token ${user.token}`);
-  }
-}
-
-return <Login callback={authCallback} />
-```
-
-The callback could then propagate any necessary information to external components or other providers. 
-
-## How should the token and other information propagate to other components?
-
-This raises some questions about how do other components consume tokens for use in API calls. The following are proposals. One or more may be adopted.
-
-### All components can receive tokens and other global settings as parameters
-
-A webcomponent approach for components that do not share state may be to have each component receive necessary parameters.
-
-```
-<Login authenticator={authenticator} />
-<Systems token={token} base_url={base_url} />
-```
-
-Pros:
-- This makes components re-usable across a variety of different clients (JupyterLabs vs React applications)
-- Components could possibly be used in a fashion that allows for simultaneous display given different parameters
-
-Cons:
-- This is an anti-pattern for React since this information could potentially be subject to deep passing. (One parent component passes information down many layers).
-- Components are subject to a lot of boilerplate code to receive and potentially dispatch this information. (Could explore mixins)
-- These should be optional parameters, but we need error handling if no information is available
-
-### `tapis-redux` store saves token
-
-Calls could be completely transparent to clients of `tapis-redux`. If a user performs a call, it should use the last known token.
-
-```
-const { listing } = useSystems();
-useEffect(() => dispatch(listing()));
-```
-
-Pros:
-- Simple for React application developers
-
-Cons:
-- Doesn't work with webcomponents and other non-shared redux store implementations
-- Requires consistent error implementations. What happens if someone performs a listing and there is no auth token? Does the API return an error that we propagate? Does `tapis-redux` return a client side error?
-
-### `tapis-redux` accepts login information through optional generators
-
-```
-Systems.js:
-
-const { listing } = useSystems({ token, base_url });
-useEffect(() => dispatch(listing()));
-```
-
-```
-<Systems token={token} base_url={base_url} />
-```
-
-This **may** be possible to do with a Javascript closure, but needs more research
-
-Pros:
-- Hybrid approach that could satisfy both a webcomponent approach and a React approach to components
-
-Cons:
-- Need to have very consistent heuristics of fallback order. (Use provided object first, but provide fallback to store-wide values if none are available.)
-- How do we resolve missing information?
-- How do we resolve any side effects that might occur if states change?
+**Passing a `config` overrides the use of `tapis-redux` middleware's `token` state and tenant configuration, except in the case of a `null` value for the `token` object. (If `token` is null in the `config` object, `tapis-redux` will fall back upon its `token` state.)** 
