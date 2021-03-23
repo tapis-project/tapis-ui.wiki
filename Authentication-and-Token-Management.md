@@ -34,4 +34,13 @@ For Web Component based uses of `tapis-ui`, it is possible to pass configuration
 
 `App.js` demonstrates how to create a [`config`](https://github.com/tapis-project/tapis-ui/blob/73b912f2812c9fa3ffb1ed66bae98c4d8eb3c7a8/client/src/components/App/App.js#L32). This object can be passed to `tapis-ui` components as the `config` property. An example can be seen in the use of the [`Systems` component in `App.js`](https://github.com/tapis-project/tapis-ui/blob/73b912f2812c9fa3ffb1ed66bae98c4d8eb3c7a8/client/src/components/App/App.js#L42).
 
-**Passing a `config` overrides the use of `tapis-redux` middleware's `token` state and tenant configuration, except in the case of a `null` value for the `token` object. (If `token` is null in the `config` object, `tapis-redux` will fall back upon its `token` state.)** 
+## `config` fallback strategy
+
+(Please comment here)
+
+Passing a `config` overrides the use of `tapis-redux` middleware's `token` state and tenant configuration. In the case of any falsy value in the `config` object, the internal `tapis-redux` state and configuration are used. This means:
+- In the case of a `null` value for the `token` property in `config`, the `tapis-redux` middleware's `token` state is used
+- If `null` is passed for the `token` via `config` but `tapis-redux` middleware is currently logged in, the `token` state is used. (This could be bad, because we can't log out? Needs work.)
+- If falsy values are passed for `tenant` and `authenticator`, `tapis-redux` will fall back upon its URLs configured via webpack.
+
+*We may wish to change this to state that if `config` does not possess these properties, the fallbacks are used*.
