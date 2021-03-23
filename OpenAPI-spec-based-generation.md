@@ -1,0 +1,1 @@
+https://github.com/karlvr/react-redux-typescript-swagger-api-pattern
