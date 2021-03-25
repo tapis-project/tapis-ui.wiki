@@ -15,6 +15,14 @@ First glance takeaways:
 
 Experimental Results:
 
+I made a working branch [task/tui-19--openapi](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi). This branch adds an npm command called "api". You can autogenerate from spec by doing the following:
+
+- Make sure you have a Java runtime installed
+- Install the openapi-generator-cli with `npm install -g @openapitools/openapi-generator-cli` (need to figure out how to properly configure this project for npx so that you don't have to install these commands to your global node_modules)
+- Run the api generator with `npm run api`
+
+This will autogenerate the Tenants API spec and place it in tapis-api. Here is what I found
+
 - openapi-generator-cli, despite being a node package, requires a java virtual machine to be installed
 - We may require a single OpenAPI spec for all the services, otherwise we will end up generating multiple API packages per individual service
 - Upon trying to consume the TAPIS OpenAPI spec, it generates the many errors similar to this:
