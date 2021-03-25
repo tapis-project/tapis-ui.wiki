@@ -16,52 +16,11 @@ First glance takeaways:
 Experimental Results:
 
 - openapi-generator-cli, despite being a node package, requires a java virtual machine to be installed
-- Upon trying to consume the TAPIS OpenAPI spec, it generates the following errors:
+- We may require a single OpenAPI spec for all the services, otherwise we will end up generating multiple API packages per individual service
+- Upon trying to consume the TAPIS OpenAPI spec, it generates the following types of errors:
 
 ```
 src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a member named 'CreateLdapRequest'. Consider explicitly re-exporting to resolve the ambiguity.
-
-4 export * from './TenantsApi';
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a member named 'DeleteLdapRequest'. Consider explicitly re-exporting to resolve the ambiguity.
-
-4 export * from './TenantsApi';
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a member named 'GetLdapRequest'. Consider explicitly re-exporting to resolve the ambiguity.
-
-4 export * from './TenantsApi';
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a member named 'ListLdapsRequest'. Consider explicitly re-exporting to resolve the ambiguity.
-
-4 export * from './TenantsApi';
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-src/apis/index.ts:4:1 - error TS2308: Module './OwnersApi' has already exported a member named 'CreateOwnerRequest'. Consider explicitly re-exporting to resolve the ambiguity.
-
-4 export * from './TenantsApi';
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-src/apis/index.ts:4:1 - error TS2308: Module './OwnersApi' has already exported a member named 'DeleteOwnerRequest'. Consider explicitly re-exporting to resolve the ambiguity.
-
-4 export * from './TenantsApi';
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-src/apis/index.ts:4:1 - error TS2308: Module './OwnersApi' has already exported a member named 'GetOwnerRequest'. Consider explicitly re-exporting to resolve the ambiguity.
-
-4 export * from './TenantsApi';
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-src/apis/index.ts:4:1 - error TS2308: Module './OwnersApi' has already exported a member named 'ListOwnersRequest'. Consider explicitly re-exporting to resolve the ambiguity.
 
 4 export * from './TenantsApi';
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
