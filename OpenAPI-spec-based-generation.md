@@ -17,7 +17,7 @@ Experimental Results:
 
 - openapi-generator-cli, despite being a node package, requires a java virtual machine to be installed
 - We may require a single OpenAPI spec for all the services, otherwise we will end up generating multiple API packages per individual service
-- Upon trying to consume the TAPIS OpenAPI spec, it generates the following types of errors:
+- Upon trying to consume the TAPIS OpenAPI spec, it generates the many errors similar to this:
 
 ```
 src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a member named 'CreateLdapRequest'. Consider explicitly re-exporting to resolve the ambiguity.
@@ -25,3 +25,5 @@ src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a
 4 export * from './TenantsApi';
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
+
+This may be caused by duplicate names. The LDAP specification contains CreateLdapRequest, and this is repeated in the Tenants specification.
