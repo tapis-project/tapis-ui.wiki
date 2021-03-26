@@ -47,6 +47,12 @@ This is a different tool available as an npm cli tool [`openapi-generator-plus`]
 
 [Artifacts from this generator are available here.](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi/client/tapis-api-ogp)
 
+**This tool works out of the box**
+
 ### URL and Authorization
 
 Both tools provide a way of specifying a "configuration" object that allows setting the base URL and any required auth headers.
+
+### OpenAPI spec idiosyncracies
+
+It appears that the OpenAPI spec for tenants often provides two slightly different types for POST objects. For example, `Tenant` as a result and `NewTenant` as a post body object. Both CLIs generated separate objects for each. If the OpenAPI spec is cleaned up to use inheritance, this may result in fewer automatically generated types and a better end user experience for the generated TypeScript types.
