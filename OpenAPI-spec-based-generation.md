@@ -1,3 +1,4 @@
+# Open API Generators
 
 ### Analysis of [karlvr/react-redux-typescript-swagger-api-pattern](https://github.com/karlvr/react-redux-typescript-swagger-api-pattern)
 
@@ -13,7 +14,7 @@ First glance takeaways:
 - The generated api calls could then be wrapped by `tapis-redux` middleware, replacing the generic `tapisFetch` utility function with calls to the external automatically generated `tapis-api` package
 - The generator, while useful for generating the types, does not automatically buy us well defined hooks and components. It simply resolves the type and API call generation on our behalf.
 
-Experimental Results:
+### `openapi-generator-cli` Experimental Results:
 
 I made a working branch [task/tui-19--openapi](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi). This branch adds an npm command called "api". You can autogenerate from spec by doing the following:
 
@@ -34,4 +35,16 @@ src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
 
-This may be caused by duplicate names. The LDAP specification contains CreateLdapRequest, and this is repeated in the Tenants specification.
+The generator cannot continue after this point. This may be caused by duplicate names. The LDAP specification contains CreateLdapRequest, and this is repeated in the Tenants specification.
+
+[Artifacts from this generator are available here.](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi/client/tapis-api)
+
+### `openapi-generator-plus` Tool
+
+This is a different tool available as an npm cli tool [`openapi-generator-plus`](https://www.npmjs.com/package/openapi-generator-plus). This tool is plugin based and does not require Java. Documentation is sparse. This generator uses a different package generation strategy which avoids the naming export conflict. Additionally it generates types.
+
+[Artifacts from this generator are available here.](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi/client/tapis-api-ogp)
+
+### `X-Tapis-Token` Header
+
+**Neither of these tools seem to cover the requirement for the `X-Tapis-Token` header.** Is there a way we can use standard authorization such as via Authorization: Bearer ?
