@@ -37,6 +37,8 @@ src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a
 
 The generator cannot continue after this point. This may be caused by duplicate names. The LDAP specification contains CreateLdapRequest, and this is repeated in the Tenants specification.
 
+**Using this tool would either require manual curation of generated artifacts or changing the existing OpenAPI specs to resolve name conflicts.**
+
 [Artifacts from this generator are available here.](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi/client/tapis-api)
 
 ### `openapi-generator-plus` Tool
@@ -45,6 +47,6 @@ This is a different tool available as an npm cli tool [`openapi-generator-plus`]
 
 [Artifacts from this generator are available here.](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi/client/tapis-api-ogp)
 
-### `X-Tapis-Token` Header
+### URL and Authorization
 
-**Neither of these tools seem to cover the requirement for the `X-Tapis-Token` header.** Is there a way we can use standard authorization such as via Authorization: Bearer ?
+Both tools provide a way of specifying a "configuration" object that allows setting the base URL and any required auth headers.
