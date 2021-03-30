@@ -37,7 +37,7 @@ src/apis/index.ts:4:1 - error TS2308: Module './LdapsApi' has already exported a
 
 The generator cannot continue after this point. This may be caused by duplicate names. The LDAP specification contains CreateLdapRequest, and this is repeated in the Tenants specification.
 
-**Using this tool would either require manual curation of generated artifacts or changing the existing OpenAPI specs to resolve name conflicts.**
+**Using this tool would either require manual curation of generated artifacts or changing the existing OpenAPI specs to resolve name conflicts. However, this is the official tool and is well supported with two years of development by 10 contributors.**
 
 [Artifacts from this generator are available here.](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi/client/tapis-api)
 
@@ -47,7 +47,7 @@ This is a different tool available as an npm cli tool [`openapi-generator-plus`]
 
 [Artifacts from this generator are available here.](https://github.com/tapis-project/tapis-ui/tree/task/tui-19--openapi/client/tapis-api-ogp)
 
-**This tool works out of the box**
+**This tool works out of the box. This unofficial tool is a single developer project with a year of maturity. It could be dangerous to rely on this tool if it were to become unmaintained.**
 
 ### URL and Authorization
 
@@ -60,3 +60,5 @@ It may be more feasible to spin off a separate `tapis-typescript-api` project an
 ### OpenAPI spec idiosyncracies
 
 It appears that the OpenAPI spec for tenants often provides two slightly different types for POST objects. For example, `Tenant` as a result and `NewTenant` as a post body object. Both CLIs generated separate objects for each. If the OpenAPI spec is cleaned up to use inheritance, this may result in fewer automatically generated types and a better end user experience for the generated TypeScript types.
+
+A cursory glance at multiple TAPIS v3 services shows inconsistencies in naming between different services. **Before generating a public tool, it would be good to revise existing specifications for consistency as well as compatibility with the official openapi-generator-cli tool.**
