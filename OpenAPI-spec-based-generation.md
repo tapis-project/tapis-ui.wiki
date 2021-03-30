@@ -59,6 +59,6 @@ It may be more feasible to spin off a separate `tapis-typescript-api` project an
 
 ### OpenAPI spec idiosyncracies
 
-It appears that the OpenAPI spec for tenants often provides two slightly different types for POST objects. For example, `Tenant` as a result and `NewTenant` as a post body object. Both CLIs generated separate objects for each. If the OpenAPI spec is cleaned up to use inheritance, this may result in fewer automatically generated types and a better end user experience for the generated TypeScript types.
+It appears that the OpenAPI spec for tenants often provides two slightly different types for POST objects. For example, `Tenant` as a result and `NewTenant` as a post body object. Both CLIs generated separate objects for each. If the OpenAPI spec is cleaned up to use inheritance, this may result in fewer automatically generated types and a better end user experience for the generated TypeScript types. A cursory glance at multiple TAPIS v3 services shows inconsistencies in naming between different services. For example, in the Tenants API objects schemas may be `Tenant` and `NewTenant` but in the Systems API it may be `TSystem` and `ReqCreateSystem`.
 
-A cursory glance at multiple TAPIS v3 services shows inconsistencies in naming between different services. **Before generating a public tool, it would be good to revise existing specifications for consistency as well as compatibility with the official openapi-generator-cli tool.**
+**Before generating a public tool, it would be good to revise existing specifications for consistency as well as compatibility with the official openapi-generator-cli tool.**
