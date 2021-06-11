@@ -102,3 +102,5 @@ The `types.ts` file specifies interface and type definitions for the service. Th
 - [Interfaces](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L21) for action payloads
 - Types for [actions](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L44)
 - A union type for all actions that comprise the lifecycle for any given API operation [`FileListingActions`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L59)
+
+*While adding type annotations is not necessary for compilation, it is a developer best practice. PRs to this repo must have annotations before they are merged.*
