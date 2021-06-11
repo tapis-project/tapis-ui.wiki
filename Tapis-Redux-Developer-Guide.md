@@ -104,3 +104,14 @@ The `types.ts` file specifies interface and type definitions for the service. Th
 - A union type for all actions that comprise the lifecycle for any given API operation [`FileListingActions`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L59)
 
 *While adding type annotations is not necessary for compilation, it is a developer best practice. PRs to this repo must have annotations before they are merged.*
+
+#### [`files.fixtures.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/fixtures/files.fixtures.ts)
+
+The [`fixtures`](https://github.com/tapis-project/tapis-ui/tree/task/TUI-47--redux-fileoperationsapi/fixtures) directory at the root of this repo contains fixtures that should be usable by `tapis-redux`, `tapis-ui` and `tapis-app` during unit testing. They should contain:
+
+- Return objects from `@tapis/tapis-typescript` ([`fileInfo`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/fixtures/files.fixtures.ts#L5))
+- Sample reducer states of various services ([`filesStore`])(https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/fixtures/files.fixtures.ts#L12)
+
+#### [`reducer.test.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/__tests__/files/reducer.test.ts)
+
+The [`__tests__`](https://github.com/tapis-project/tapis-ui/tree/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/__tests__) directory in `tapis-redux` should have tests for the reducers. It is important to test the reducer for each service if any API calls will result in changes to the reducer state. These tests should use the fixtures specified earlier.
