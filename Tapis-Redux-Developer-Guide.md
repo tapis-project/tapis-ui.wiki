@@ -1,4 +1,4 @@
-# `tapis-redux`
+# `tapis-redux` Developer Guide
 
 The `tapis-redux` subdirectory (which may later become its own npm package) contains the a React/Redux/Saga store that wraps calls to the TAPIS API via the `@tapis/tapis-typescript` NPM package. The primary goals of this component are to:
 
@@ -88,3 +88,17 @@ The [`files` reducer](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa89
 #### [`selectors.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/selectors.ts)
 
 This file contains the [`getListing`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/selectors.ts#L10) closure. `getListing` is a function that generates a state selector for the `useSelector` react-redux hook. This prevents the client from needing to know about the state structure of the `files` reducer and is a convenient way for them to retrieve a cached listing. They can [pass a call to `getListing` to their own `useSelector` hook](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-ui/src/components/files/FileListing/FileListing.tsx#L47).
+
+#### [`actionTypes.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/actionTypes.ts)
+
+As a convention in react-redux, actions are specified via unique string constants. Each action also has `REQUEST`, `SUCCESS` and `FAILURE` lifecycle states. In TypeScript, these are used to further identify the specific action typing at compile time. It is important that actions follow the naming convention `TAPIS_<SERVICE>_<OPERATION>_<LIFECYCLE>`.
+
+#### [`types.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/types.ts)
+
+The `types.ts` file specifies interface and type definitions for the service. They are important for compile time validation of code and prevent developers of client applications such as `tapis-ui` and `tapis-app` from making mistakes that would otherwise result in runtime errors. (That is the whole point of TypeScript.) In this project, `types.ts` generally contain the following:
+
+- A type for the redux store's reducer state ([`FilesReducerState`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L15))
+- Types for operation callbacks ([`FileListingCallback`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L19))
+- [Interfaces](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L21) for action payloads
+- Types for [actions](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L44)
+- A union type for all actions that comprise the lifecycle for any given API operation [`FileListingActions`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/types.ts#L59)
