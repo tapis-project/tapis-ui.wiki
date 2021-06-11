@@ -61,7 +61,7 @@ Any dispatch generators in the service hooks are actually wrappers that generate
 
 #### [`useFiles`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/useFiles.ts) 
 
-The service hook return wrapped action generators. This allows a configuration to be specified when instantiating `useFiles` and then subsequently embedded in all functions. The `list` function here is a wrapper of [`listFiles` in `@tapis/tapis-typescript-files`](https://github.com/tapis-project/tapis-typescript/blob/009b82b0d30bae418834b76da3e05551b7f05bfc/gen/files/src/apis/FileOperationsApi.ts#L134). In the case of file listings, we also want the reducer to cache the listing results. (More on the reducer later.)
+The service hook returns wrapped action generators. This allows a configuration to be specified when instantiating `useFiles` and then subsequently embedded in all functions. The `list` function here is a wrapper of [`listFiles` in `@tapis/tapis-typescript-files`](https://github.com/tapis-project/tapis-typescript/blob/009b82b0d30bae418834b76da3e05551b7f05bfc/gen/files/src/apis/FileOperationsApi.ts#L134). In the case of file listings, we also want the reducer to cache the listing results. (More on the reducer later.)
 
 In the case of the `list` function returned by the [`useFiles.ts`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/useFiles.ts#L15) hook, the function that is returned is a wrapper of [`list` in `actions.ts`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/actions.ts#L15), which is the action generator.
 
