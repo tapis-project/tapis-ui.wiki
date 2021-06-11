@@ -38,3 +38,20 @@ The following conventions apply to all service hooks:
 - The returned object also will include some functions that can be used to generate action dispatches to perform API operations
 - Action dispatches can include optional callback functions that are run with the resulting data
 
+## Implementation
+
+`tapis-redux` uses `redux-saga` to manage workflows. Generally speaking, each operation such as `list` in `useSystems` is a dispatch to a main [`apiSaga`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/sagas/sagas.ts) that manages the API call workflow. Briefly, the steps are the workflow are:
+
+- Notify other reducers that the call has begun
+- Resolve optional configurations for the tenant Base URL and JWT access token
+- Instantiate and configure the `@tapis/tapis-typescript` module and API required to make the call
+- Make the actual function call with provided arguments and notify other reducers of the result
+- Activate any optional callbacks
+
+### Activating `apiSaga`
+
+Any dispatch generators in the service hooks are actually wrappers that generate dispatches for `apiSaga`, with payloads that specify which function to run and what additional messages must be generated. The following code is used to dispatch an action to `apiSaga`:
+
+- The [`apiCall`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/sagas/actions.ts#L4) action generator is used. It is a convenience function for wrapping the call to `apiSaga`
+- The payload type for this action is specified as the [`ApiSagaPayload<T>`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/sagas/types.ts#L26) generic type, where `T` is the return type of the `@tapis/tapis-typescript` function being wrapped
+- `apiSaga` currently does not have its own reducer. While it executes, it issues any further dispatches required for other reducers by using provided action generators.
