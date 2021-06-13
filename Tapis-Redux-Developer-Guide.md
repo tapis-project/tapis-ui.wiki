@@ -40,7 +40,7 @@ The following conventions apply to all service hooks:
 
 ## Implementation
 
-`tapis-redux` uses `redux-saga` to manage workflows. Generally speaking, each operation such as `list` in `useSystems` is a dispatch to a main [`apiSaga`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/sagas/sagas.ts) that manages the API call workflow. Briefly, the steps are the workflow are:
+`tapis-redux` uses `redux-saga` to manage workflows. Generally speaking, each operation such as `list` in `useSystems` is a dispatch to a main [`apiSaga`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/sagas/sagas.ts) that manages the API call workflow. Briefly, the steps in the workflow are:
 
 - Notify other reducers that the call has begun
 - Resolve optional configurations for the tenant Base URL and JWT access token
