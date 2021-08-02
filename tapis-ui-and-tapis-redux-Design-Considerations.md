@@ -1,6 +1,15 @@
 # `tapis-ui` and `tapis-redux` Design Considerations
 
-This is an article to list design decisions that should be made after PEARC
+For the continuation of the `tapis-ui` project, conventions need to be established so that:
+
+- The project can have more contributors
+- PRs can have well defined standards for acceptance
+- Downstream projects such as TACC portals or forked custom portals can be supported
+
+CIC has the following requirements for this project:
+
+- Continued growth to support all services and operations
+- An "easy bake" portal milestone for Gateways conference in March (fork this project, configure your tenant, publish your own custom portal to GitHub pages)
 
 ## `tapis-redux`
 
