@@ -21,7 +21,7 @@ This is an article to list design decisions that should be made after PEARC
 - Redux can be replaced with a custom React context for state sharing
 - Is `tapis-redux` worth making as a separate lower level product for consumption? Or will people only use components?
 
-### Message Structure
+#### What level of exposure or abstraction should be applied to wrapped TAPIS REST API calls?
 
 Currently, some services support 4 stanza responses while others support a fifth stanza `metadata`.
 
@@ -29,24 +29,43 @@ Currently, some services support 4 stanza responses while others support a fifth
 { result, status, message, version, metadata }
 ```
 
-Currently, list results are wrapped in a [`TapisListResults`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/results.ts) object that is designed to aggregate multiple listing operations and support pagination. It should be modified to support `metadata`.
+Currently, list results are wrapped in a [`TapisListResults`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/results.ts) object that is designed to aggregate multiple listing operations and support pagination. (It should be modified to support `metadata`.) `TapisListResults` are then used to construct the state for various services.
 
 ## `tapis-ui` Design Conventions
 
-### Callbacks
+### What is the best way to standardize UI components that share callback signatures?
 
 `tapis-ui` components have some standardized event callbacks:
 
 - `onSelect` callbacks for listing objects such as [`SystemsList`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-ui/src/components/systems/SystemList/SystemList.tsx) that return a complete API object
-- API event callbacks such as `onSubmit` or `onRetrieve` that return the complete 4 stanza TAPIS response
+- API event callbacks such as `onSubmit` or `onRetrieve`
+- There is not currently an `onError` callback
 
-### Tenant Configuration
+It may be possible to reduce boilerplate by writing a React wrapper that standardizes some of the UI workflows and states:
 
-#### *How should we configure tenants and auth?*
+```
+const SystemsList = ({ onList }) => {
+  <TapisUIComponent dispatch={list({})} onError={onError} onApi={onList}>
+    <SystemsListResult />
+  </TapisUIComponent>
+}
+```
+
+### Should event callbacks be responsible for unpacking TAPIS API responses?
+
+UI components do not currently extract result objects for their API callbacks (such as `onSubmit`). The object returned will included stanzas such as `status` and `result`, which would be useful for processing errors. However, components could also support `onError` instead and be responsible for making the correct callback.
+
+### *Should we support Web Components?*
+
+Designing Web Components that are not self contained (i.e., accept dynamic configuration and propagate events and data) is difficult, since none of these are explicitly defined standards. A generic web component wrapper should be provided that accepts attributes such as JWT and tenant address configured via an external DOM mechanism such as jQuery. Each component would also need support for propagating UI and API events via global window events.
+
+## `tapis-app`
+
+### *How should we configure tenants and auth?*
 
 Currently, the tenant for `tapis-ui` is defined via Node environment variables configured in [webpack](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). It may be more appropriate to elevate the configuration to the [`configureStore`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-app/src/index.tsx#L13) call in `tapis-app/index.tsx`. This has the added benefit of fulfilling one of CIC's objectives - having potential downstream users fork the project and easily deploy to GitHub pages.
 
-#### *How should we support alternative auth and configuration?*
+### *How should we support alternative auth and configuration?*
 
 Each component currently accepts a [`config`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/config.ts) object that is used to override the tenant configured in [`webpack.prod.js`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). This facilitates a "multiple auth" or "multiple tenant" style application and potential web components at a component level. An alternative way of accomplishing this is requiring components to have their own Provider wrapper with a separately configured store. Instead of:
 
@@ -62,7 +81,4 @@ the client code might look like:
 </Provider>
 ```
 
-#### *Should we support Web Components?*
-
-Designing Web Components that are not self contained (i.e., accept dynamic configuration and propagate events and data) is difficult, since none of these are explicitly defined standards. A generic web component wrapper should be provided that accepts attributes such as JWT and tenant address configured via an external DOM mechanism such as jQuery. Each component would also need support for propagating UI and API events via global window events.
 
