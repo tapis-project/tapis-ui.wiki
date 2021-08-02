@@ -41,7 +41,7 @@ Currently, `tapis-app`, `tapis-redux` and `tapis-ui` each have their own source 
 - Redux can be replaced with a custom React context for state sharing
 - Is `tapis-redux` worth making as a separate lower level product for consumption? Or will people only use components?
 
-### What level of exposure or abstraction should be applied to wrapped TAPIS REST API calls?
+### *What level of exposure or abstraction should be applied to wrapped TAPIS REST API calls?*
 
 Currently, some services support 4 stanza responses while others support a fifth stanza `metadata`.
 
@@ -51,7 +51,7 @@ Currently, some services support 4 stanza responses while others support a fifth
 
 Currently, list results are wrapped in a [`TapisListResults`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/results.ts) object that is designed to aggregate multiple listing operations and support pagination. (It should be modified to support `metadata`.) `TapisListResults` are then used to construct the state for various services.
 
-### *What should be cached*?
+### *What should be cached?*
 
 Listings are an obvious candidate for caching in `tapis-redux`, but there should be an objective standard for what does and does not get stored in the reducer state. Hooks can account for some API call state, such as in [`JobDetail`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-ui/src/components/jobs/JobDetail/JobDetail.tsx#L27)
 
