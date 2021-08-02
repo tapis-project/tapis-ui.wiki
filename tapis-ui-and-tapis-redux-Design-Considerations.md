@@ -33,7 +33,7 @@ Currently, list results are wrapped in a [`TapisListResults`](https://github.com
 
 ## `tapis-ui` Design Conventions
 
-### What is the best way to standardize UI components that share callback signatures?
+### *What is the best way to standardize UI components that share callback signatures?*
 
 `tapis-ui` components have some standardized event callbacks:
 
@@ -51,7 +51,7 @@ const SystemsList = ({ onList }) => {
 }
 ```
 
-### Should event callbacks be responsible for unpacking TAPIS API responses?
+### *Should event callbacks be responsible for unpacking TAPIS API responses?*
 
 UI components do not currently extract result objects for their API callbacks (such as `onSubmit`). The object returned will included stanzas such as `status` and `result`, which would be useful for processing errors. However, components could also support `onError` instead and be responsible for making the correct callback.
 
