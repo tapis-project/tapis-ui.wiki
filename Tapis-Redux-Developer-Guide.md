@@ -116,3 +116,21 @@ The [`fixtures`](https://github.com/tapis-project/tapis-ui/blob/main/fixtures/fi
 #### [`reducer.test.ts`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/__tests__/files/reducer.test.ts)
 
 The [`__tests__`](https://github.com/tapis-project/tapis-ui/tree/main/src/tapis-redux/__tests__) directory in `tapis-redux` should have tests for the reducers. It is important to test the reducer for each service if any API calls will result in changes to the reducer state. These tests should use the fixtures specified earlier.
+
+## Service Organization
+
+### Combined Reducer State
+
+The top level of each service should have one state object and one reducer. Here is the [`jobs` state and reducer](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/jobs/reducer.ts). Note the following:
+
+- [Job listings](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/jobs/reducer.ts#L10) are cached in the state
+- [Job submission](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/jobs/reducer.ts#L11) state is also tracked in the service state, but only because we intend for one job submission at a time.
+- Job detail retrieval does *not* have to be tracked as part of the state, because a `tapis-ui` component for a job detail can track its own loading state via hooks
+
+### Multiple Operations
+
+As `tapis-redux` grows to support collections of operations for services, they should be organized into subdirectories that group the concerns for each operation and separate them from other operations in the same service. A prime example of this is the [`jobs`](https://github.com/tapis-project/tapis-ui/tree/main/src/tapis-redux/src/jobs) service:
+
+- Each operation such as [`list`](https://github.com/tapis-project/tapis-ui/tree/main/src/tapis-redux/src/jobs/list) has its own folder
+- The [`jobs` reducer](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/jobs/reducer.ts#L20) aggregates all of the reducers from individual operations
+- The top level [`useJobs`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/jobs/useJobs.ts#L32) hook exposes the operations
