@@ -15,34 +15,43 @@ This is an article to list design decisions that should be made after PEARC
 
 #### Against
 
-- Redux is very complicated and copy pasting boilerplate code results in errors that are difficult to detect
-- In designing UI components, much of the state can be moved to the individual components
+- Redux is has a lot of boilerplate code, and we should consider generators
+- In designing UI components, hooks can account for API call state, such as in [`JobDetail`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-ui/src/components/jobs/JobDetail/JobDetail.tsx#L27)
 - This may be better handled with only react-redux rather than react-redux-saga
 - Redux can be replaced with a custom React context for state sharing
 - Is `tapis-redux` worth making as a separate lower level product for consumption? Or will people only use components?
 
 ### Message Structure
 
-Currently, some services support 4 stanza responses, others support 5 stanza responses
+Currently, some services support 4 stanza responses while others support a fifth stanza `metadata`.
 
 ```
 { result, status, message, version, metadata }
 ```
 
-How should we support these? Metadata could be important for managing state such as pagination. Do we store the entire 5 stanza response? Do we reduce it? Currently, these responses are reduced simply because there is not consistency between services. (Some are 4 stanza responses, some include metadata stanza.)
+Currently, list results are wrapped in a [`TapisListResults`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/results.ts) object that is designed to aggregate multiple listing operations and support pagination. It should be modified to support `metadata`.
 
-## `tapis-ui`
-
-### Design Convention
-
-In a redesign of `tapis-ui`, we should arrive at a convention for all components such as common properties like `config` and callbacks.
+## `tapis-ui` Design Conventions
 
 ### Callbacks
 
-We have a number of event callback properties such as `onSubmit` or `onList` in `tapis-ui`. What should be returned? The result object (such as a `Jobs.Job`) or the entire response with all stanzas (such as a `Jobs.RespJobSubmit`)? In theory, `tapis-ui` components should provide abstraction to the clients but then how are errors passed up? `onError` callback property for all?
+`tapis-ui` components have some standardized event callbacks:
 
-### Deep passing and nested objects
+- `onSelect` callbacks for listing objects such as [`SystemsList`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-ui/src/components/systems/SystemList/SystemList.tsx) that return a complete API object
+- API event callbacks such as `onSubmit` or `onRetrieve` that return the complete 4 stanza TAPIS response
 
-Several properties are prone to deep passing such as `config`. In the case of `JobLauncher` which wraps `JobForm` and `JobSubmit`, `config` and `request` are deeply passed since `JobLauncher` in theory could be the only component used by a client which does not care about exposing `JobSubmit` independently. How should these be resolved?
+### Tenant Configuration
+
+**How should we configure tenants and auth?**
+
+Currently, the tenant for `tapis-ui` is defined via Node environment variables configured in [webpack](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). It may be more appropriate to elevate the configuration to the [`configureStore`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-app/src/index.tsx#L13) call in `tapis-app/index.tsx`. This has the added benefit of fulfilling one of CIC's objectives - having potential downstream users fork the project and easily deploy to GitHub pages.
+
+**Should we support Web Components?**
+
+Designing Web Components that are not self contained (i.e., accept dynamic configuration and propagate events and data) is difficult, since none of these are explicitly defined standards. In order to facilitate potential web component implementations `tapis-ui` components each currently accept a [`config`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/config.ts) object that is used to override the tenant configured in [`webpack.prod.js`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). This is intended to support the following use cases:
+
+- Web components derived from `tapis-ui` React components, for use in other frameworks or in contexts that support web components. For example:
+  ```
+  <JobsListing config=
 
 
