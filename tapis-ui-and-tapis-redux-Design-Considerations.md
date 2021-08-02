@@ -46,7 +46,23 @@ Currently, list results are wrapped in a [`TapisListResults`](https://github.com
 
 Currently, the tenant for `tapis-ui` is defined via Node environment variables configured in [webpack](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). It may be more appropriate to elevate the configuration to the [`configureStore`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-app/src/index.tsx#L13) call in `tapis-app/index.tsx`. This has the added benefit of fulfilling one of CIC's objectives - having potential downstream users fork the project and easily deploy to GitHub pages.
 
+**How should we support alternative auth and configuration?**
+
+Each component currently accepts a [`config`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/config.ts) object that is used to override the tenant configured in [`webpack.prod.js`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). This facilitates a "multiple auth" or "multiple tenant" style application and potential web components at a component level. An alternative way of accomplishing this is requiring components to have their own Provider wrapper with a separately configured store. Instead of:
+
+```
+<SystemList config={alternativeConfig} />
+```
+
+the client code might look like:
+
+```
+<Provider store={configureStore(alternativeConfig)}>
+  <SystemList />
+</Provider>
+```
+
 **Should we support Web Components?**
 
-Designing Web Components that are not self contained (i.e., accept dynamic configuration and propagate events and data) is difficult, since none of these are explicitly defined standards. In order to facilitate potential web component implementations `tapis-ui` components each currently accept a [`config`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/config.ts) object that is used to override the tenant configured in [`webpack.prod.js`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). A generic web component wrapper should be provided that accepts attributes such as JWT and tenant address configured via an external DOM mechanism such as jQuery. Each component would also need support for propagating UI and API events via global window events.
+Designing Web Components that are not self contained (i.e., accept dynamic configuration and propagate events and data) is difficult, since none of these are explicitly defined standards. A generic web component wrapper should be provided that accepts attributes such as JWT and tenant address configured via an external DOM mechanism such as jQuery. Each component would also need support for propagating UI and API events via global window events.
 
