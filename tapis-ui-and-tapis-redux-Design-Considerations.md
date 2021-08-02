@@ -11,6 +11,12 @@ CIC has the following requirements for this project:
 - Continued growth to support all services and operations
 - An "easy bake" portal milestone for Gateways conference in March (fork this project, configure your tenant, publish your own custom portal to GitHub pages)
 
+## Project Organization
+
+### *Should the project be published as separate packages?*
+
+Currently, `tapis-app`, `tapis-redux` and `tapis-ui` each have their own source trees so that one day they could be published as individual NPM packages and imported piecemeal. Is this realistic? Or is it more likely that downstream users will fork the project and modify it? (You can't use `tapis-ui` without `tapis-redux`, for example.)
+
 ## `tapis-redux`
 
 ### *Should we be using a state manager like tapis-redux?*
@@ -25,12 +31,11 @@ CIC has the following requirements for this project:
 #### Against
 
 - Redux is has a lot of boilerplate code, and we should consider generators
-- In designing UI components, hooks can account for API call state, such as in [`JobDetail`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-ui/src/components/jobs/JobDetail/JobDetail.tsx#L27)
 - This may be better handled with only react-redux rather than react-redux-saga
 - Redux can be replaced with a custom React context for state sharing
 - Is `tapis-redux` worth making as a separate lower level product for consumption? Or will people only use components?
 
-#### What level of exposure or abstraction should be applied to wrapped TAPIS REST API calls?
+### What level of exposure or abstraction should be applied to wrapped TAPIS REST API calls?
 
 Currently, some services support 4 stanza responses while others support a fifth stanza `metadata`.
 
@@ -39,6 +44,10 @@ Currently, some services support 4 stanza responses while others support a fifth
 ```
 
 Currently, list results are wrapped in a [`TapisListResults`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/results.ts) object that is designed to aggregate multiple listing operations and support pagination. (It should be modified to support `metadata`.) `TapisListResults` are then used to construct the state for various services.
+
+### *What should be cached*?
+
+Listings are an obvious candidate for caching in `tapis-redux`, but there should be an objective standard for what does and does not get stored in the reducer state. Hooks can account for some API call state, such as in [`JobDetail`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-ui/src/components/jobs/JobDetail/JobDetail.tsx#L27)
 
 ## `tapis-ui` Design Conventions
 
