@@ -49,6 +49,10 @@ Currently, list results are wrapped in a [`TapisListResults`](https://github.com
 
 Listings are an obvious candidate for caching in `tapis-redux`, but there should be an objective standard for what does and does not get stored in the reducer state. Hooks can account for some API call state, such as in [`JobDetail`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-ui/src/components/jobs/JobDetail/JobDetail.tsx#L27)
 
+### *Is a generic `apiSaga` a good idea?*
+
+[`apiSaga`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/sagas/sagas.ts#L6) reduces boilerplate and standardizes a workflow for calling `@tapis/tapis-typescript` functions. However, it uses `takeEvery` for every API call and removes some of the type safety during development. A potential way of using other types of redux listeners such as `takeLatest` may be to have other service functions that require `takeLatest` style events add their own saga listeners and then call `apiSaga` with their own parameters.
+
 ## `tapis-ui` Design Conventions
 
 ### *What is the best way to standardize UI components that share callback signatures?*
