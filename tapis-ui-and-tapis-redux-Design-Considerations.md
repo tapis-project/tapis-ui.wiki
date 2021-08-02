@@ -4,7 +4,7 @@ This is an article to list design decisions that should be made after PEARC
 
 ## `tapis-redux`
 
-### Should we be using a state manager like tapis-redux? 
+### *Should we be using a state manager like tapis-redux?*
 
 #### For
 
