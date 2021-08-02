@@ -99,4 +99,6 @@ the client code might look like:
 </Provider>
 ```
 
+This may be preferable since `config` objects might become deeply passed.
+
 
