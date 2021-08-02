@@ -8,7 +8,7 @@ The `tapis-redux` subdirectory (which may later become its own npm package) cont
 
 ## Usage
 
-Each API has its own React hook. As an example, we will look at the `useSystems` hook, used in the [`Systems` tapis-ui component](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-ui/src/components/Systems/Systems.tsx)
+Each API has its own React hook. As an example, we will look at the `useSystems` hook, used in the [`SystemList` tapis-ui component](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-ui/src/components/systems/SystemList/SystemList.tsx)
 
 ```
 // Get a dispatcher from react-redux
@@ -40,26 +40,27 @@ The following conventions apply to all service hooks:
 
 ## Implementation
 
-`tapis-redux` uses `redux-saga` to manage workflows. Generally speaking, each operation such as `list` in `useSystems` is a dispatch to a main [`apiSaga`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/sagas/sagas.ts) that manages the API call workflow. Briefly, the steps in the workflow are:
+`tapis-redux` uses `redux-saga` to manage workflows. Generally speaking, each operation such as `list` in `useSystems` is a dispatch to the main [`apiSaga`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/systems/actions.ts#L40) that manages the API call workflow. Briefly, the steps in the workflow are:
 
-- Notify other reducers that the call has begun
+- Put the result of the [`onRequest`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/sagas/types.ts#L48) event generator
 - Resolve optional configurations for the tenant Base URL and JWT access token
 - Instantiate and configure the `@tapis/tapis-typescript` module and API required to make the call
 - Make the actual function call with provided arguments and notify other reducers of the result
-- Activate any optional callbacks
+- Put the result of the [`onSuccess`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/sagas/types.ts#L54) generator
+- In the event of a failure, [attempt to decode a json failure result](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/sagas/sagas.ts#L52) and then put the result of the [`onFailure`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/sagas/types.ts#L60) event generator
 
 ### Activating `apiSaga`
 
 Any dispatch generators in the service hooks are actually wrappers that generate dispatches for `apiSaga`, with payloads that specify which function to run and what additional messages must be generated. The following code is used to dispatch an action to `apiSaga`:
 
-- The [`apiCall`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/sagas/actions.ts#L4) action generator is used. It is a convenience function for wrapping the call to `apiSaga`
+- The [`apiCall`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/sagas/actions.ts#L4) action generator is used. It is a convenience function for wrapping the call to `apiSaga`
 - The payload type for this action is specified as the [`ApiSagaPayload<T>`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/sagas/types.ts#L26) generic type, where `T` is the return type of the `@tapis/tapis-typescript` function being wrapped
 - `apiSaga` currently does not have its own reducer. While it executes, it issues any further dispatches required for other reducers by using provided action generators.
-- `onRequest`, `onSuccess` and `onFailure` generators may be specified, and they follow the REQUEST, SUCCESS and FAILURE lifecycle pattern for sagas
+- `onRequest`, `onSuccess` and `onFailure` action generators may be specified, and they follow the REQUEST, SUCCESS and FAILURE lifecycle pattern for sagas
 
-### A case example with [`useFiles'](https://github.com/tapis-project/tapis-ui/tree/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files)
+### A case example with [`useFiles'](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/files/useFiles.ts)
 
-#### [`useFiles`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/useFiles.ts) 
+#### [`useFiles`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/files/useFiles.ts) 
 
 The service hook returns wrapped action generators. This allows a configuration to be specified when instantiating `useFiles` and then subsequently embedded in all functions. The `list` function here is a wrapper of [`listFiles` in `@tapis/tapis-typescript-files`](https://github.com/tapis-project/tapis-typescript/blob/009b82b0d30bae418834b76da3e05551b7f05bfc/gen/files/src/apis/FileOperationsApi.ts#L134). In the case of file listings, we also want the reducer to cache the listing results. (More on the reducer later.)
 
@@ -67,7 +68,7 @@ In the case of the `list` function returned by the [`useFiles.ts`](https://githu
 
 *Functions exposed by the service hook should wrap action generators in `actions.ts`*
 
-#### [`actions.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/actions.ts)
+#### [`actions.ts`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/files/actions.ts)
 
 The `list` action generator in `actions.ts` creates a `TAPIS_REDUX_API_REQUEST` action, using the [`apiCall`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/sagas/actions.ts#L4) wrapper function. The parameter of the `apiCall` function is a payload.
 
@@ -83,17 +84,17 @@ When the `useFiles list` action generator is called by the client, they are real
 
 #### [`reducer.ts`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/reducer.ts)
 
-The [`files` reducer](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/reducer.ts#L67) is the recipient of actions generated by the [`onRequest`, `onSuccess` and `onFailure`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/actions.ts#L26) action generator callbacks. Here, it processes the payloads and updates any required state. In this case, file listings are cached by `systemId` and `path` and use the [`TapisListResults<T>` generic type and utility functions](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/types/results.ts) to manage operations such as repeated listings that accomplish paginated or infinite scroll displays.
+The [`files` reducer](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/reducer.ts#L67) is the recipient of actions generated by the [`onRequest`, `onSuccess` and `onFailure`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/actions.ts#L26) action generator callbacks. Here, it processes the payloads and updates any required state. In this case, file listings are cached by `systemId` and `path` and use the [`TapisListResults<T>` generic type and utility functions](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/results.ts) to manage operations such as repeated listings that accomplish paginated or infinite scroll displays.
 
-#### [`selectors.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/selectors.ts)
+#### [`selectors.ts`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/files/selectors.ts)
 
 This file contains the [`getListing`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-redux/src/files/selectors.ts#L10) closure. `getListing` is a function that generates a state selector for the `useSelector` react-redux hook. This prevents the client from needing to know about the state structure of the `files` reducer and is a convenient way for them to retrieve a cached listing. They can [pass a call to `getListing` to their own `useSelector` hook](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/src/tapis-ui/src/components/files/FileListing/FileListing.tsx#L47).
 
-#### [`actionTypes.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/actionTypes.ts)
+#### [`actionTypes.ts`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/files/actionTypes.ts)
 
 As a convention in react-redux, actions are specified via unique string constants. Each action also has `REQUEST`, `SUCCESS` and `FAILURE` lifecycle states. In TypeScript, these are used to further identify the specific action typing at compile time. It is important that actions follow the naming convention `TAPIS_<SERVICE>_<OPERATION>_<LIFECYCLE>`.
 
-#### [`types.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/src/files/types.ts)
+#### [`types.ts`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/files/types.ts)
 
 The `types.ts` file specifies interface and type definitions for the service. They are important for compile time validation of code and prevent developers of client applications such as `tapis-ui` and `tapis-app` from making mistakes that would otherwise result in runtime errors. (That is the whole point of TypeScript.) In this project, `types.ts` generally contain the following:
 
@@ -105,13 +106,13 @@ The `types.ts` file specifies interface and type definitions for the service. Th
 
 *While adding type annotations is not necessary for compilation, it is a developer best practice. PRs to this repo must have annotations before they are merged.*
 
-#### [`files.fixtures.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/fixtures/files.fixtures.ts)
+#### [`files.fixtures.ts`](https://github.com/tapis-project/tapis-ui/blob/main/fixtures/files.fixtures.ts)
 
-The [`fixtures`](https://github.com/tapis-project/tapis-ui/tree/task/TUI-47--redux-fileoperationsapi/fixtures) directory at the root of this repo contains fixtures that should be usable by `tapis-redux`, `tapis-ui` and `tapis-app` during unit testing. They should contain:
+The [`fixtures`](https://github.com/tapis-project/tapis-ui/blob/main/fixtures/files.fixtures.ts) directory at the root of this repo contains fixtures that should be usable by `tapis-redux`, `tapis-ui` and `tapis-app` during unit testing. They should contain:
 
 - Return objects from `@tapis/tapis-typescript` ([`fileInfo`](https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/fixtures/files.fixtures.ts#L5))
 - Sample reducer states of various services ([`filesStore`])(https://github.com/tapis-project/tapis-ui/blob/0ddde75fa8938ed2e870d623bb07adce46112016/fixtures/files.fixtures.ts#L12)
 
-#### [`reducer.test.ts`](https://github.com/tapis-project/tapis-ui/blob/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/__tests__/files/reducer.test.ts)
+#### [`reducer.test.ts`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/__tests__/files/reducer.test.ts)
 
-The [`__tests__`](https://github.com/tapis-project/tapis-ui/tree/task/TUI-47--redux-fileoperationsapi/src/tapis-redux/__tests__) directory in `tapis-redux` should have tests for the reducers. It is important to test the reducer for each service if any API calls will result in changes to the reducer state. These tests should use the fixtures specified earlier.
+The [`__tests__`](https://github.com/tapis-project/tapis-ui/tree/main/src/tapis-redux/__tests__) directory in `tapis-redux` should have tests for the reducers. It is important to test the reducer for each service if any API calls will result in changes to the reducer state. These tests should use the fixtures specified earlier.
