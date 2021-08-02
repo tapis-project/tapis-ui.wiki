@@ -95,7 +95,7 @@ Currently, the tenant for `tapis-ui` is defined via Node environment variables c
 
 ### *How should we support alternative auth and configuration?*
 
-Each component currently accepts a [`config`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/config.ts) object that is used to override the tenant configured in [`webpack.prod.js`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). This facilitates a "multiple auth" or "multiple tenant" style application and potential web components at a component level. An alternative way of accomplishing this is requiring components to have their own Provider wrapper with a separately configured store. Instead of:
+Each component currently accepts a [`config`](https://github.com/tapis-project/tapis-ui/blob/main/src/tapis-redux/src/types/config.ts) object that is used to override the tenant configured in [`webpack.prod.js`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). This facilitates a "multiple auth" or "multiple tenant" style application and potential web components. An alternative way of accomplishing this is requiring components to have their own Provider wrapper with a separately configured store. Instead of:
 
 ```
 <SystemList config={alternativeConfig} />
