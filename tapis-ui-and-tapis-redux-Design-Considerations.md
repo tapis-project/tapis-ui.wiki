@@ -64,7 +64,7 @@ const SystemsList = ({ onList }) => {
 
 UI components do not currently extract result objects for their API callbacks (such as `onSubmit`). The object returned will included stanzas such as `status` and `result`, which would be useful for processing errors. However, components could also support `onError` instead and be responsible for making the correct callback.
 
-### *Should we support Web Components?*
+### *How can we support Web Components as a published artifact?*
 
 Designing Web Components that are not self contained (i.e., accept dynamic configuration and propagate events and data) is difficult, since none of these are explicitly defined standards. A generic web component wrapper should be provided that accepts attributes such as JWT and tenant address configured via an external DOM mechanism such as jQuery. Each component would also need support for propagating UI and API events via global window events.
 
