@@ -42,7 +42,7 @@ Currently, list results are wrapped in a [`TapisListResults`](https://github.com
 
 ### Tenant Configuration
 
-**How should we configure tenants and auth?**
+#### *How should we configure tenants and auth?*
 
 Currently, the tenant for `tapis-ui` is defined via Node environment variables configured in [webpack](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/webpack.prod.js#L74). It may be more appropriate to elevate the configuration to the [`configureStore`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-app/src/index.tsx#L13) call in `tapis-app/index.tsx`. This has the added benefit of fulfilling one of CIC's objectives - having potential downstream users fork the project and easily deploy to GitHub pages.
 
