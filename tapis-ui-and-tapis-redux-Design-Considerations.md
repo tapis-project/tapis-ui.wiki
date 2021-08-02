@@ -13,11 +13,17 @@ CIC has the following requirements for this project:
 
 ## Project Organization
 
+- `tapis-redux` provides state management (such as auth state, tenant selection and results caching). It wraps `@tapis/tapis-typescript`
+- `tapis-ui` is built upon `tapis-redux` and provides UI components that abstract TAPIS objects, such as details and listings.
+- `tapis-app` is the application that aggregates `tapis-ui` components into a default interface for TAPIS
+
 ### *Should the project be published as separate packages?*
 
 Currently, `tapis-app`, `tapis-redux` and `tapis-ui` each have their own source trees so that one day they could be published as individual NPM packages and imported piecemeal. Is this realistic? Or is it more likely that downstream users will fork the project and modify it? (You can't use `tapis-ui` without `tapis-redux`, for example.)
 
 ## `tapis-redux`
+
+`tapis-redux` has top level state trees and hooks for each service. The action generators provided in service hooks generally require an input params object that contains a callback as well as a `@tapis/tapis-typescript` request object for the associated operation. For example, the `useJobs` hook's `list` call requires [`ListJobsParams`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/jobs/useJobs.ts#L12)
 
 ### *Should we be using a state manager like tapis-redux?*
 
