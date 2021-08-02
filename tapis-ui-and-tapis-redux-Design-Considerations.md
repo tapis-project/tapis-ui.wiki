@@ -9,7 +9,7 @@ For the continuation of the `tapis-ui` project, conventions need to be establish
 CIC has the following requirements for this project:
 
 - Continued growth to support all services and operations
-- An "easy bake" portal milestone for Gateways conference in March (fork this project, configure your tenant, publish your own custom portal to GitHub pages)
+- An "easy bake science gateway" milestone for Gateways conference in March (fork this project, configure your tenant, publish your own custom science gateway to GitHub pages)
 
 ## Project Organization
 
