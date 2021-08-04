@@ -21,6 +21,8 @@ CIC has the following requirements for this project:
 
 Currently, `tapis-app`, `tapis-redux` and `tapis-ui` each have their own source trees so that one day they could be published as individual NPM packages and imported piecemeal. Is this realistic? Or is it more likely that downstream users will fork the project and modify it? (You can't use `tapis-ui` without `tapis-redux`, for example.)
 
+**A: Currently, there is not demand for published packages as this would incur developer costs for users to make their own clients**
+
 ## `tapis-redux`
 
 `tapis-redux` has top level state trees and hooks for each service. The action generators provided in service hooks generally require an input params object that contains a callback as well as a `@tapis/tapis-typescript` request object for the associated operation. For example, the `useJobs` hook's `list` call requires [`ListJobsParams`](https://github.com/tapis-project/tapis-ui/blob/fd7ddf0ceda730fd86cc424b545b732623d1a5fd/src/tapis-redux/src/jobs/useJobs.ts#L12)
@@ -88,6 +90,8 @@ UI components do not currently extract result objects for their API callbacks (s
 ### *How can we support Web Components as a published artifact?*
 
 Designing Web Components that are not self contained (i.e., accept dynamic configuration and propagate events and data) is difficult, since none of these are explicitly defined standards. A generic web component wrapper should be provided that accepts attributes such as JWT and tenant address configured via an external DOM mechanism such as jQuery. Each component would also need support for propagating UI and API events via global window events.
+
+A: **Currently, we will not plan for web components since this would incur developer time for downstream users**
 
 ## `tapis-app`
 
