@@ -78,4 +78,6 @@ The [wrapper function](https://github.com/tapis-project/tapis-ui/blob/f513c83a2e
 
 Some additional hooks such as [`useEffect`](https://github.com/tapis-project/tapis-ui/blob/f513c83a2ea7cd0e4ddceb9c08a96bf06390384d/src/tapis-hooks/jobs/useSubmit.ts#L29) may be used in this hook to provide some state resets to higher order UI components.
 
-The primary mechanism that allows a higher order component to use the mutation is a [function that wraps the `mutate` hook from React Query](https://github.com/tapis-project/tapis-ui/blob/f513c83a2ea7cd0e4ddceb9c08a96bf06390384d/src/tapis-hooks/jobs/useSubmit.ts#L42). 
+The primary mechanism that allows a higher order component to use the mutation is a [function that wraps the `mutate` hook from React Query](https://github.com/tapis-project/tapis-ui/blob/2856a44e8c62dc5184b25d9b42e8f985b1441fc2/src/tapis-hooks/jobs/useSubmit.ts#L39). React Query's mechanisms pass a single parameter from `mutate` to the [arrow function that wraps the API call](https://github.com/tapis-project/tapis-ui/blob/2856a44e8c62dc5184b25d9b42e8f985b1441fc2/src/tapis-hooks/jobs/useSubmit.ts#L19).
+
+Only a single parameter may be used with the call to `mutate`. We could not determine a way to pass an argument list. If you require multiple values to be passed, consider using a destructured object like in the [`useLogin` hook](https://github.com/tapis-project/tapis-ui/blob/2856a44e8c62dc5184b25d9b42e8f985b1441fc2/src/tapis-hooks/authenticator/useLogin.ts#L27)
