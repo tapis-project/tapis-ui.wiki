@@ -47,5 +47,14 @@ This module should provide one hook per `tapis-typescript` operation, organized 
 
 It first [makes a call to the `useTapisConfig` hook](https://github.com/tapis-project/tapis-ui/blob/66b791fb2748da55402f96dc28ad12739ba650a6/src/tapis-hooks/systems/useList.ts#L7) to retrieve the configured TAPIS basePath and current JWT. This follows [`react-query` Dependent Query pattern](https://react-query.tanstack.com/guides/dependent-queries#_top), in that if the TAPIS configuration changes (such as a user logging in or logging out) the `useQuery` hook will automatically re-run the query. 
 
-The call to react-query's `useQuery` hook requires a unique set of values as a key to the `useQuery` call. This provides `react-query` a way of differentiating between cached requests.
-https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/useList.ts#L10
+The call to react-query's `useQuery` hook requires a [unique set of values as a key](https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/useList.ts#L10) to the `useQuery` call. This provides `react-query` a way of differentiating between cached requests. The three parameters seen here are:
+
+- A string from [`queryKeys.ts`](https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/queryKeys.ts) in the same namespace
+- The [request parameter](https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/useList.ts#L7) object to differentiate between requests to the same endpoint with different parameters
+- The [`accessToken`](https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/useList.ts#L8) associated with the user making the request.
+
+When a client component calls the `useList` hook, they can expect that the data returned by the hook will be automatically refreshed (as part of React Query's feature set) and cached to prevent duplicate calls.
+
+The function that makes the request is an [arrow function wraps a call to the `list` function](https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/useList.ts#L13). This pattern is frequently used to pass parameters to the utility function from within the hook that are derived from other hooks (such as `useTapisConfig`). 
+
+Lastly, the [`enabled`](https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/useList.ts#L15) option for React-Query allows the hook to prevent unnecessary calls that would fail, such as before authentication occurs.
