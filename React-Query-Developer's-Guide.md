@@ -17,9 +17,12 @@ In addition, this milestone will include other refactors for improved code maint
 
 Calls to `tapis-typescript` are now wrapped in utility functions contained in the [`tapis-api`](https://github.com/tapis-project/tapis-ui/tree/react-query/src/tapis-api) module. The exports of these functions are promises on the results that also provide error json decoding, should a standard TAPIS 4-stanza response be provided on a failed API call. As an example, we will look at the structure of the [`login`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-api/authenticator/login.ts) function for the `Authenticator` module.
 
-### Wrapper functions should accept a single dictionary parameter
+### Wrapper functions should accept explicitly defined parameters
 
-Each TAPIS function wrapper should have one parameter, that is an object containing fields for values. This allows adaptation for React-Query's `useMutation` or `useQuery` hooks. (This should be consistent for all `tapis-api` wrapper functions, and should be corrected in [#126](https://github.com/tapis-project/tapis-ui/issues/126)). The dictionary type should be defined as an interface. See [`LoginParams`](https://github.com/tapis-project/tapis-ui/blob/66b791fb2748da55402f96dc28ad12739ba650a6/src/tapis-api/authenticator/login.ts#L7). 
+Each TAPIS function wrapper should have a parameter list with no default values. This means that:
+
+- Callers must [explicitly provide a value](https://github.com/tapis-project/tapis-ui/blob/3c4b3a7f84e613d0b056bc3347699ceeb3614647/src/tapis-hooks/systems/useList.ts#L13)
+- If an explicitly provided value will result in an API error, that error should be visible to higher order clients
 
 ### Wrapper functions should return a Promise
 
