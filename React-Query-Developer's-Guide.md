@@ -88,4 +88,9 @@ Only a single parameter may be used with the call to `mutate`. We could not dete
 
 ### `QueryWrapper`
 
-The [`QueryWrapper`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/_wrappers/QueryWrapper/QueryWrapper.tsx) component is used to wrap the output of 
+The [`QueryWrapper`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/_wrappers/QueryWrapper/QueryWrapper.tsx) component is used to wrap any component that retrieves data from TAPIS. For example, the [`AppsNav`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/components/apps/AppsNav/AppsNav.tsx) component requires retrieval of a list of apps, which results in both loading states and possible error states. The children of the `QueryWrapper` will not be displayed if either `isLoading` is true or `error` is non-null.
+
+### `SubmitWrapper`
+
+The [`SubmitWrapper`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/_wrappers/SubmitWrapper/SubmitWrapper.tsx) component is used to wrap submit buttons and display loading, error and success messages associated with mutation hooks. For example, the [`JobLauncher`](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-ui/components/jobs/JobLauncher/JobLauncher.tsx#L115) component has a submit button. The `SubmitWrapper` around the button displays a loading spinner while loading, an error message if there are any errors, and a success message if loading is false and the error object is null. By wrapping the [`Button`](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-ui/components/jobs/JobLauncher/JobLauncher.tsx#L120) component, it allows the parent component to control the logic for button properties, such as whether or not the button is [`disabled`](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-ui/components/jobs/JobLauncher/JobLauncher.tsx#L123)
+
