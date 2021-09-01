@@ -3,15 +3,7 @@
 The [React-Query Milestone](https://github.com/tapis-project/tapis-ui/milestone/10) replaces the `tapis-redux` middleware for managing the lifecycle of API requests with the [`react-query`](https://react-query.tanstack.com/) hooks library. The advantages of using this library are:
 
 - Significantly reduction in boilerplate code, compared to using `react-redux-saga`
-- Opinionated, hooks-based method for performing results caching, pagination, re-fetching
-- Least-concerns approach for UI components tracking their own state
-
-In addition, this milestone will include other refactors for improved code maintainability:
-
-- Use of the `create-react-app` boilerplate, with more strict Typescript type-checking, better hot-loader configuration and test watcher
-- Removal of external configuration and callback hooks on `tapis-ui` components, to simplify development (now that external webcomponents is no longer a primary objective of this project)
-- Standardized `tapis-ui` component wrappers to simplify development of new components and provide consistency (soon to be implemented)
-- Removed `src` folder structure and integrated tests, for simplified code management
+- Opinionated, hooks-based method for performing results caching, pagination and automated re-fetching
 
 ## `tapis-api`
 
