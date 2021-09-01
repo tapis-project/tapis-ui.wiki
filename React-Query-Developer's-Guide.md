@@ -80,26 +80,4 @@ Some additional hooks such as [`useEffect`](https://github.com/tapis-project/tap
 
 The primary mechanism that allows a higher order component to use the mutation is a [function that wraps the `mutate` hook from React Query](https://github.com/tapis-project/tapis-ui/blob/2856a44e8c62dc5184b25d9b42e8f985b1441fc2/src/tapis-hooks/jobs/useSubmit.ts#L39). React Query's mechanisms pass a single parameter from `mutate` to the [arrow function that wraps the API call](https://github.com/tapis-project/tapis-ui/blob/2856a44e8c62dc5184b25d9b42e8f985b1441fc2/src/tapis-hooks/jobs/useSubmit.ts#L19).
 
-Only a single parameter may be used with the call to `mutate`. We could not determine a way to pass an argument list. If you require multiple values to be passed, consider using a destructured object like in the [`useLogin` hook](https://github.com/tapis-project/tapis-ui/blob/2856a44e8c62dc5184b25d9b42e8f985b1441fc2/src/tapis-hooks/authenticator/useLogin.ts#L27)
-
-## Component Wrappers
-
-`tapis-ui` components that use `tapis-hook` to manage query state require a standardized way of displaying their loading and error states. To achieve this, there are now a set of [Wrapper components](https://github.com/tapis-project/tapis-ui/tree/react-query/src/tapis-ui/_wrappers). These provide reusable code for displaying a loading spinner or error message.
-
-### `QueryWrapper`
-
-The [`QueryWrapper`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/_wrappers/QueryWrapper/QueryWrapper.tsx) component is used to wrap any component that retrieves data from TAPIS. For example, the [`AppsNav`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/components/apps/AppsNav/AppsNav.tsx) component requires retrieval of a list of apps, which results in both loading states and possible error states. The children of the `QueryWrapper` will not be displayed if either `isLoading` is true or `error` is non-null.
-
-### `SubmitWrapper`
-
-The [`SubmitWrapper`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/_wrappers/SubmitWrapper/SubmitWrapper.tsx) component is used to wrap submit buttons and display loading, error and success messages associated with mutation hooks. For example, the [`JobLauncher`](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-ui/components/jobs/JobLauncher/JobLauncher.tsx#L115) component has a submit button. The `SubmitWrapper` around the button displays a loading spinner while loading, an error message if there are any errors, and a success message if loading is false and the error object is null. By wrapping the [`Button`](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-ui/components/jobs/JobLauncher/JobLauncher.tsx#L120) component, it allows the parent component to control the logic for button properties, such as whether or not the button is [`disabled`](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-ui/components/jobs/JobLauncher/JobLauncher.tsx#L123)
-
-### `Navbar` and `NavItem`
-
-The [`Navbar` and `NavItem`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/_wrappers/Navbar/Navbar.tsx) components provide resuable code for making navigation sidebars for TAPIS listings. (Separate UI components for other listing use cases such as Dropdowns can be provided elsewhere.) An example use case is [`AppsNav`](https://github.com/tapis-project/tapis-ui/blob/react-query/src/tapis-ui/components/apps/AppsNav/AppsNav.tsx). This component is a Sidebar style navigation component where each item is a TAPIS application. The [`NavItem`](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-ui/components/apps/AppsNav/AppsNav.tsx#L18) component provides a standard navigation UI component for displaying each TAPIS app in this component.
-
-## `react-router-dom` Routing
-
-In order to reduce the amount of custom state management in `tapis-app` sections and `tapis-ui` navigation state selections, `tapis-app` sections have been refactored to utilize built in `react-router-dom` route matching. The `Navbar` and `NavItem` components already use `react-router-dom` to highlight the current route as well as control navigation through the client.
-
-In the case of the `Apps` section, we can [use the `useRouteMatch` hook](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-app/Sections/Apps/Apps.tsx#L21) to receive the current path from the router, which intrinsically stores the route state. This can be used to render the components based on the current route [using a `<Switch>` component](https://github.com/tapis-project/tapis-ui/blob/819c1e2e2bc25cad13cc9f8eee2511c032b8cb1f/src/tapis-app/Sections/Apps/Apps.tsx#L36). To determine the correct component to render, we use [`<Route>` component pattern matching](https://github.com/tapis-project/tapis-ui/blob/6872749e6061cc19508ab54b208794bace671cd3/src/tapis-app/Sections/Apps/Apps.tsx#L48).
+Only a single parameter may be used with the call to `mutate`. We could not determine a way to pass an argument list. If you require multiple values to be passed, consider using a destructured object like in the [`useLogin` hook](https://github.com/tapis-project/tapis-ui/blob/2856a44e8c62dc5184b25d9b42e8f985b1441fc2/src/tapis-hooks/authenticator/useLogin.ts#L27).
