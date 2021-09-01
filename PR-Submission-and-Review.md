@@ -20,8 +20,9 @@ Any child issues which relate to this feature branch should be formatted as usua
 
 When submitting a PR, unit tests, linting and formatting will be checked via pipelines. Prior to submission, please make sure that you:
 
-- Include unit tests
-- Run `eslint` on your source code
+- Include unit tests for new code
+- Run `npm test`
+- Run `npm run lint`
 - Run `npm run prettier`
 
 
