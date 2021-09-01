@@ -16,6 +16,15 @@ If a larger issue requires a series of issues to be completed, push a feature br
 Any child issues which relate to this feature branch should be formatted as usual.
 
 
+## Submission Pipeline Requirements
+
+When submitting a PR, linting and formatting will be checked via pipelines. Prior to submission, please make sure that you:
+
+- Include unit tests
+- Run `eslint` on your source code
+- Run `npm run prettier`
+
+
 ## Pull Request Template
 
 ```
