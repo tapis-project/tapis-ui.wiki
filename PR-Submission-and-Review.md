@@ -18,7 +18,7 @@ Any child issues which relate to this feature branch should be formatted as usua
 
 ## Submission Pipeline Requirements
 
-When submitting a PR, linting and formatting will be checked via pipelines. Prior to submission, please make sure that you:
+When submitting a PR, unit tests, linting and formatting will be checked via pipelines. Prior to submission, please make sure that you:
 
 - Include unit tests
 - Run `eslint` on your source code
