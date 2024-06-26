@@ -1,6 +1,13 @@
 The notes below are also available on my [Notion notes](https://earthy-storm-959.notion.site/ML-Hub-19ad9c200adf463b97acdcff979ead3a)
 
-### Running ML Hub’s `hub` API
+## Dependencies
+* Docker version 24.0.5 or above | [installation](https://docs.docker.com/engine/install/)
+* Install [NVM](https://codedamn.com/news/nodejs/nvm-installation-setup-guide)
+* Ensure you are using the appropriate version of Node + NPM, use `nvm` as below:
+    1. `nvm install v22.2.0`
+    2. `nvm use v22.2.0`
+
+## Running ML Hub’s `hub` API
 
 1. Choose how you want to have a copy of ML Hub’s models API docker image:
     <details markdown='1'><summary>Option 1: Build the image locally</summary>
@@ -33,7 +40,7 @@ The notes below are also available on my [Notion notes](https://earthy-storm-959
     - use the routes under `hub-test` collection to test the API if it is running locally
     - use the `MLhub-demo` collection if testing the API that is currently hosted on the tapis pods service
 
-### Developing & running Tapis UI locally
+## Developing & running Tapis UI locally
 
 1. On your local copy of the `tapis-ui` repository, pull the latest version of `dev`  branch by running the command `git pull origin dev`
 2. Create a new git branch based on your task following naming convention of `task/TUI-<issue#>--<description>`  for example: `git checkout -b task/TUI-373--mlhub-inference-info`
