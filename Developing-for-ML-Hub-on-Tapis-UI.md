@@ -80,11 +80,11 @@ The notes below are also available on my [Notion notes](https://earthy-storm-959
     - If you did not encounter any errors so far, TapisUI will open on http://localhost:3000/#/
 
 ## Upgrading `@tapis/tapis-typescript` and `@tapis/tapis-typescript-mlhub-models` to the latest versions
-- Change the version number of the npm packages in the `package.json` inside `lib` subdirectories of:
-    * `tapisui-api`
-    * `tapisui-hooks`
-    * `tapisui-common`
-- Change the version number of the npm packages in the `package.json` on the `tapis-ui` root directory
+- Change the version number of the npm packages in the `package.json` inside:
+    * `tapis-ui` root directory
+    * `lib` > `tapisui-api`
+    * `lib` > `tapisui-hooks`
+    * `lib` > `tapisui-common`
 - Follow the same steps as outlined in "Developing & running Tapis UI locally"
 
 <br><br>
