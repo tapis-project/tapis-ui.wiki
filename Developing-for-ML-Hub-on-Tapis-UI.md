@@ -3,14 +3,16 @@ The notes below are also available on my [Notion notes](https://earthy-storm-959
 ### Running ML Hub’s `hub` API
 
 1. Choose how you want to have a copy of ML Hub’s models API docker image:
-    - **Option 1:** Build the image locally
+    <details markdown='1'><summary>Option 1: Build the image locally</summary>
         1. Ensure you have a copy of ML Hub’s `dev` branch repository in your local machine and have **Docker** installed and running
         2. Navigate to `hub` folder by running the command `cd ml-hub/hub` in your terminal
         3. Run the command `bash ./build.sh` to build the Hub API image
-    - **Option 2:** Pull the latest image from docker hub
+      </details>
+    <details markdown='1'><summary>Option 2: Pull the latest image from docker hub</summary>
         1. Ensure **Docker** is installed and running
         2. Navigate to `hub` folder by running the command `cd ml-hub/hub` in your terminal
         3. Pull the latest image by running the command: `docker pull dhannywi/models-api`
+      </details>
 2. Once you have the latest version of the docker image, run the command `bash ./run.sh` to run the application using the container you just built, and you will get a message like below:
     
     ```bash
@@ -36,12 +38,13 @@ The notes below are also available on my [Notion notes](https://earthy-storm-959
 1. On your local copy of the `tapis-ui` repository, pull the latest version of `dev`  branch by running the command `git pull origin dev`
 2. Create a new git branch based on your task following naming convention of `task/TUI-<issue#>--<description>`  for example: `git checkout -b task/TUI-373--mlhub-inference-info`
 3. If this is the **first time** you are running the project on the new `task` branch, follow the steps in sequence:
-    - Follow these steps first to prevent errors:
+    <details markdown='1'><summary>Follow these steps first to prevent errors:</summary>
         1. To prevent errors delete `node_modules` and `dist` folders as well as `package-lock.json` file in each subfolders in the `lib` folder
         2. In the root `tapis-ui` folder, delete the `node_modules` folder and `package-lock.json` file
         3. Check the `/tmp` folder in your machine (use `cd /tmp` command to navigate) - if there is a `tapisui-extensions-core` folder there, use the command `rm -rf tapisui-extensions-core` to delete it
         4. Run the command  `npm run init-project`  from the root `tapis-ui` folder
-    - Getting ML Hub development server running for Tapis UI
+        </details>
+    <details markdown='1'><summary>Getting ML Hub development server running for Tapis UI:</summary>
         - Ensure you have the ML Hub API server running per the steps in the previous section (Running ML Hub’s `hub` API)
         - Navigate to `lib` > `tapis-hooks` > `src` > `ml-hub`   > `models` and change the contents of `basePath.ts` to the following:
             
@@ -56,10 +59,12 @@ The notes below are also available on my [Notion notes](https://earthy-storm-959
         - On your terminal,  run the command `cd ../../` to navigate back to the `tapis-ui` root directory
         - In the root directory of `tapis-ui` run `npm install` followed by `npm run start`
         - TapisUI will open on http://localhost:3000/#/
+        </details>
 4. If you had previously ran the project in your machine (for your current `task` branch) by following the steps in #3
-    1.  use the command `npm install` followed by `npm run start`
-    2. If you did not encounter any errors so far, TapisUI will open on http://localhost:3000/#/
+    - Use the command `npm install` followed by `npm run start`
+    - If you did not encounter any errors so far, TapisUI will open on http://localhost:3000/#/
 
+<br><br>
 
 **WARNING - Do this after you are done developing your feature for your current `task` branch and about to submit a PR Request:**
 
