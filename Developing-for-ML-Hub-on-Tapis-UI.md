@@ -3,7 +3,7 @@ The notes below are also available on my [Notion notes](https://earthy-storm-959
 ## Dependencies
 * Docker version 24.0.5 or above | [installation](https://docs.docker.com/engine/install/)
 * Install [NVM](https://codedamn.com/news/nodejs/nvm-installation-setup-guide)
-* Ensure you are using the appropriate version of Node + NPM, use `nvm` as below:
+* Ensure you are using the appropriate version of Node + NPM, use `nvm` to manage dependencies as below:
     1. `nvm install v22.2.0`
     2. `nvm use v22.2.0`
 
