@@ -3,6 +3,8 @@ Welcome to the `tapis-ui` wiki!
 Development Guide:  
 It's recommended for developers new to Tapis UI to read the [UI Developer Guide](https://github.com/tapis-project/tapis-ui/wiki/UI-Developer's-Guide). The [React Query Guide](https://github.com/tapis-project/tapis-ui/wiki/React-Query-Developer's-Guide) on the other hand will help developer understand how we query APIs. Finally, we use [tapis-typescript](https://github.com/tapis-project/tapis-typescript) to automatically generate type definitions and APIs from our existing OpenAPI v3 specifications.
 
+If you're looking to add a new page via an extension (as opposed to directly contributing the core TapisUI), [this guide should help](https://github.com/tapis-project/tapis-ui/wiki/Adding-pages-via-Extensions.).
+
 
 Tapis UI Deployments:
 * `https://tacc.tapis.io/tapis-ui`
