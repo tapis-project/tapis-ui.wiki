@@ -35,8 +35,7 @@ Go through the `package.json in your extension directory and ensure you add the 
     "tapisui"
   ],
   "author": "<YOUR_NAME>",
-  "license": "ISC",
-  "homepage": "https://github.com/ICICLE-ai/tapisui-extension-icicle#readme",
+  "license": "MIT",
   "dependencies": {
     "@tapis/tapis-typescript": "^0.0.51",
     "@tapis/tapisui-extensions-core": "file:../tapisui-extensions-core",
