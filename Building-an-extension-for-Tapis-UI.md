@@ -13,7 +13,7 @@ The how-to below will cover how to develop a package directly in TapisUI
 
 ***
 
-   `{
+   ```{
   "name": "@icicle/tapisui-extension",
   "version": "0.1.1",
   "description": "TapisUI extension configuration for ICICLE",
@@ -77,4 +77,4 @@ The how-to below will cover how to develop a package directly in TapisUI
     "@tapis/tapisui-extension-devtools": "file:../tapisui-extension-devtools",
     "sass": "^1.77.6"
   }
-}`
+}```
