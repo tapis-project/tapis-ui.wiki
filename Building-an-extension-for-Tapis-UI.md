@@ -16,8 +16,8 @@ Go through the `package.json in your extension directory and ensure you add the 
 
 ```json
 {
-  "name": "<YOUR_PACKAGE_NAME_HERE>",
-  "version": "0.0.1",
+  "name": "<YOUR_PACKAGE_NAME>",
+  "version": "<YOUR_PACKAGE_VERIONS>",
   "description": "",
   "main": "./dist/index.js",
   "typings": "./dist/index.d.ts",
@@ -29,25 +29,14 @@ Go through the `package.json in your extension directory and ensure you add the 
     "copy-files": "copyfiles -u 1 \"src/styles/**/*\" \"src/fonts/**/*\" \"src/**/*.scss\" \"src/index.css\" \"src/**/*.css\" \"src/**/*.module.css\" dist/",
     "build": "npm run clean && npx tsc --build ./tsconfig.json && npm run copy-files"
   },
-  "repository": {
-    "type": "git",
-    "url": ""
-  },
+  
   "keywords": [
     "typescript",
     "tapisui"
   ],
-  "author": "",
-  "collaborators": [
-    {
-      "name": ""
-    }
-  ],
+  "author": "<YOUR_NAME>",
   "license": "ISC",
-  "bugs": {
-    "url": ""
-  },
-  "homepage": "",
+  "homepage": "https://github.com/ICICLE-ai/tapisui-extension-icicle#readme",
   "dependencies": {
     "@tapis/tapis-typescript": "^0.0.51",
     "@tapis/tapisui-extensions-core": "file:../tapisui-extensions-core",
