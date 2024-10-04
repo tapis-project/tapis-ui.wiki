@@ -89,5 +89,15 @@ export const registeredExtensions: RegisteredExtensions = {
 };
 ```
 
-### 6. Run the project initializer
+### 6. Add the new package to the project's root `packages.json` file.
+Add an entry in the `dependencies` object with a file reference. It will look something like the folloing:
+`"<YOUR_PACKAGE_NAME>": "file:./packages/<YOUR_PACKAGE_DIRECTORY>"`
+
+### 7. Run the project initializer
+Run `npm run init-project` from the root of the entire project, this will build and install the new package and all other packages that are required. Once this is finished, you can stop the current local server and then run `npm run dev`. This will start a server with a hotloader watching the files in the `/packages` directory for changes which will trigger automatic builds for your packages. This means that you will be able to see updates to your package live in the browser.
+
+### 8. Push and PR
+Once you are finished, push your branch up to source control and convert your draft PR in to a real PR and submit it.
+
+**NOTE** Core TapisUI developers have the final say about which extensions are rendered for which tenants/baseUrls. You PR may be turned down if you are trying to render you extension for a tenant that already has extensions registered. If this is intentional, we (the core devs) will meet with the tenant administrator to get approval for you extension.
 
