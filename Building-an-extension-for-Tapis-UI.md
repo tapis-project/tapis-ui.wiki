@@ -14,6 +14,11 @@ Copy the `example-extension` directory in [packages](https://github.com/tapis-pr
 ### 3. Prepare your package
 Go through the `package.json in your extension directory and ensure you add the name of your extension and any other information you deem relevant.
 
+Replace the following values in your `package.json` with the appropriate values for your project:
+* <YOUR_PACKAGE_NAME>
+* <YOUR_PACKAGE_VERIONS>
+* <YOUR_NAME>
+
 ```json
 {
   "name": "<YOUR_PACKAGE_NAME>",
@@ -52,4 +57,37 @@ Go through the `package.json in your extension directory and ensure you add the 
   }
 }
 ```
+
+### 4. Modify the index.ts
+Go to your package's `index.ts` file located in the `/packages/<YOUR_PACKAGE_NAME>/src` directory. Make any modifications you like there and save the file.
+
+### 5 Register your package
+Add your extension mapping to the `registeredExtensions` object found in the `/packages/tapisui-extensions-core/src/registeredExtensions.ts` file. The keys of the object are the _exact_ name of the packages to be installed. The value for this key will be an object with a property `baseUrls`. This is an array of tenant-specific baseUrls (strings) for which you want your extension to be rendered.
+
+It will look something like the following:
+
+```typescript
+export const registeredExtensions: RegisteredExtensions = {
+  // ... Other packages
+  '<YOUR_PACKAGE_NAME>': {
+    baseUrls: [
+      'https://<YOUR_TENANT>.tapis.io',
+      'https://<ANOTHER_TENANT>.tapis.io'
+    ],
+  }
+  // An of a real extension running in TapisUI currently
+  '@icicle/tapisui-extension': {
+    baseUrls: [
+      'https://icicle.tapis.io',
+      'https://icicleai.tapis.io',
+      'https://icicle.develop.tapis.io',
+      'https://icicleai.develop.tapis.io',
+      'https://icicle.staging.tapis.io',
+      'https://icicleai.staging.tapis.io',
+    ],
+  },
+};
+```
+
+### 6. Run the project initializer
 
