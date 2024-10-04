@@ -1,4 +1,4 @@
-TapisUI comes furnished with a set of tools to aid developers in building extensions onto TapisUI. Each extension with their customizations will be rendered for all configured base urls in the core TapisUI deployment. NOTE: It is not necessary to build extensions for serverless deployments of TapisUI as you have complete control to customize the core codebase of your fork as you see fit.
+TapisUI comes furnished with a set of tools to aid developers in building extensions onto TapisUI. Each extension with their customizations will be rendered for all configured base urls in the core TapisUI deployment. **NOTE:** It is not necessary to build an extension if you are running a serverless deployment of TapisUI as you already have complete control to customize your fork as you see fit.
 
 Extensions can be developed directly in TapisUI in the [packages](https://github.com/tapis-project/tapis-ui/tree/dev/packages) directory or as an external package directly installed in TapisUI core.
 
