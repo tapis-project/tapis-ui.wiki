@@ -4,6 +4,8 @@ Extensions can be developed directly in TapisUI in the [packages](https://github
 
 The how-to below will cover how to develop a package directly in TapisUI
 
+> NOTE! Generally speaking, if you are developing a new extension or modifying an existing one, you MUST NOT modify any files outside of the package that contains the extension. PRs that contain modifications to the core project or supporting packages without prior authorization from the core TapisUI development team will very likely be rejected.
+
 ## Getting Started
 ### 1. Clone or fork TapisUI
 If you are cloning the repository, checkout and pull the `dev` branch, then cut a new branch from this for you extension following the pattern `feature/<MY_EXTENSION_NAME_HERE>`. Push this branch up to the repository. This will be merged into `dev` by one of the core developer of TapisUI later. Next, create draft PR [here](https://github.com/tapis-project/tapis-ui/pulls) that merges into the `dev` branch.
