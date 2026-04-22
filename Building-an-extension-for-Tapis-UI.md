@@ -4,7 +4,7 @@ Extensions can be developed directly in TapisUI in the [packages](https://github
 
 The how-to below will cover how to develop a package directly in TapisUI
 
-> NOTE! Generally speaking, if you are developing a new extension or modifying an existing one, you MUST NOT modify any files outside of the package that contains the extension. PRs that contain modifications to the core project or supporting packages without prior authorization from the core TapisUI development team will very likely be rejected.
+> NOTE! Generally speaking, if you are tasked with developing a new extension or modifying an existing one, you MUST NOT modify any files outside of the package that contains the extension; with the exception of any of the files mentioned below. PRs that contain modifications to the core project or supporting packages without prior authorization from the core TapisUI development team will very likely be rejected.
 
 ## Getting Started
 ### 1. Clone or fork TapisUI
